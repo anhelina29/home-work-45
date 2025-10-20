@@ -1,15 +1,14 @@
 import React from "react";
-import {useSelector, useDispatch} from "react-redux";
+import {useDispatch} from "react-redux";
 import {changeLanguage} from "../redux/languageSlice";
+import type {AppDispatch} from "../redux/store";
 
 const Language = () => {
-    const language = useSelector(state => state.language.value)
-    const dispatch = useDispatch();
+    const dispatch = useDispatch<AppDispatch>();
 
     return (
         <div>
             <button onClick={() => dispatch(changeLanguage())}>Change language</button>
-
         </div>
     )
 }

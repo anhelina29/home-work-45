@@ -1,10 +1,16 @@
 import {createSlice} from "@reduxjs/toolkit";
 
+interface LanguageState {
+    value: 'ukrainian' | 'english'
+}
+
+const initialState: LanguageState = {
+    value: 'english',
+}
+
 export const languageSlice = createSlice({
     name: "language",
-    initialState: {
-        value: 'english',
-    },
+    initialState,
     reducers: {
         changeLanguage: (state) => {
             state.value = state.value === 'ukrainian' ? 'english' : 'ukrainian';
